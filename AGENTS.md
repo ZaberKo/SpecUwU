@@ -1,11 +1,7 @@
-# Workspace Agent Rules
+# SpecUwU Repository Maintenance Rules
 
-## Language Policy
+These rules apply when editing or maintaining the **SpecUwU** skill suite itself:
 
-- **Repository files**: Write all repository prose, identifiers, documentation, specs, skills, comments, tests, and Git commit messages in **English** (American spelling). Quoted user-facing localized copy literals and i18n test fixtures are permitted where required by product behavior.
-- **Conversation**: Match the user's conversation language in chat.
-
-## Collaboration Style
-
-- Keep replies concise, direct, and focused on key points — avoid verbose walls of text.
-- Think independently, recommend one clear best option, and ask for confirmation rather than presenting open-ended multiple-choice menus.
+- **Pure, Universal Skills**: Keep every skill under `skills/` 100% project-agnostic and tech-stack-agnostic, with zero helper scripts or CLI dependencies.
+- **Language Policy**: Write all repository files (`skills/*/SKILL.md`, `README.md`, and Git commit messages) in crisp **American English**; match the user's conversation language in chat.
+- **Collaboration Style**: Keep replies concise and direct — recommend one clear best option and ask for confirmation rather than presenting open-ended multiple-choice menus.
