@@ -12,7 +12,7 @@ Install directly into your target project with [`npx skills`](https://skills.sh)
 # Interactive project-level install (select your coding agent)
 npx skills add ZaberKo/SpecUwU -p
 
-# Non-interactive project-level install (all 6 skills)
+# Non-interactive project-level install (all 7 skills)
 npx skills add ZaberKo/SpecUwU -p -s '*' -a <agent> -y
 # <agent>: antigravity, claude-code, cursor, codex, pi, windsurf, opencode, ...
 ```
@@ -38,7 +38,8 @@ skills/
 ├── spec-plan/       # Change package planner (proposal + deltas + tasks)
 ├── spec-apply/      # Cohesive multi-commit implementation driver
 ├── spec-verify/     # Fresh-subagent live & ledger verification
-└── spec-sync/       # Post-acceptance ledger merge & archiving
+├── spec-sync/       # Post-acceptance ledger merge & archiving
+└── spec-reconcile/  # Periodic out-of-band ledger reconciliation
 ```
 
 ## Runtime `spec/` Structure (Generated in Your Project)
@@ -68,6 +69,8 @@ Skills auto-trigger from natural conversation — no manual slash commands requi
 2. **Plan (`spec-plan`)**: Once scope converges, the agent names `<change-slug>`, moves `spec/grill.md` into `spec/changes/<change-slug>/grill.md`, compiles `proposal.md` (including optional `## Global Updates`), 1:1 behavioral deltas under `specs/`, and `tasks.md`, creates a clean plan commit, and **stops for your approval**.
 3. **Build & Verify (`spec-apply` + `spec-verify`)**: After approval, the agent implements the work across cohesive verified Git checkpoints (updating `spec/changes/<change-slug>/` first on any mid-flight feedback), then delegates a fresh-context verifier subagent (`spec-verify`) to exercise the real changed surface live, audit spec/ledger compliance and code/test quality, and clean up findings before **stopping for your acceptance**.
 4. **Sync & Archive (`spec-sync`)**: Once you accept the result, `spec-sync` creates or idempotently merges behavioral deltas and global updates into `spec/specs/`, `spec/OVERVIEW.md`, and `spec/CONSTITUTION.md`, moves the change folder to `spec/changes/archive/`, and commits.
+
+*Out-of-band ledger upkeep (`spec-reconcile`)*: Every once in a while, ask your agent to reconcile `spec/` — it cross-checks past conversations, `spec/changes/archive/`, and recent commits/code to surface stale clauses and confirmed decisions that never landed in `spec/`, updating the main ledger cleanly after your confirmation.
 
 ## Relationship to SpecOvO
 
